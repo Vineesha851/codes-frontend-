@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator + Task Manager</title>
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(to right, #ffd6e7, #ffe6f0);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(to right, #ff69b4, #ff85c1);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+    }
+
+    /* Calculator */
+    .calculator {
+      background-color: #fff0f6;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0px 0px 15px rgba(255, 105, 180, 0.2);
+      width: 300px;
+      margin: 2rem auto;
+    }
+
+    .display {
+      width: 100%;
+      height: 50px;
+      font-size: 24px;
+      text-align: right;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 2px solid #ffb6c1;
+      border-radius: 5px;
+      background-color: #fffafc;
+      color: #d1006d;
+    }
+
+    .button-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 20px;
+      border: none;
+      background-color: #ffe6f0;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ffccdd;
+    }
+
+    .equals {
+      background-color: #e91e63;
+      color: white;
+    }
+
+    .clear {
+      background-color: #f06292;
+      color: white;
+    }
+
+    /* Task Manager */
+    .task-form {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .task-form form {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .task-form input {
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 300px;
+    }
+
+    .task-form button {
+      padding: 0.5rem 1rem;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .task-form button:hover {
+      background-color: #d81b60;
+    }
+
+    .task-list {
+      padding: 2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .task-list h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #d1006d;
+      text-align: center;
+    }
+
+    #taskList {
+      list-style: none;
+    }
+
+    .task-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      padding: 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .task-item.completed {
+      background-color: #f8e0ec;
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    .task-item button {
+      padding: 0.4rem 0.6rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    .complete-btn {
+      background-color: #f48fb1;
+      color: white;
+    }
+
+    .complete-btn:hover {
+      background-color: #ec407a;
+    }
+
+    .delete-btn {
+      background-color: #f06292;
+      color: white;
+    }
+
+    .delete-btn:hover {
+      background-color: #d81b60;
+    }
+
+    footer {
+      background-color: #c2185b;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1> Calculator & Task Manager </h1>
+  </header>
+
+  <!-- Calculator Section -->
+  <div class="calculator">
+    <input type="text" id="display" class="display" disabled />
+    <div class="button-container">
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('+')">+</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('-')">-</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('*')">*</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="clearDisplay()" class="clear">C</button>
+      <button onclick="calculateResult()" class="equals">=</button>
+      <button onclick="appendValue('/')">/</button>
+    </div>
+  </div>
+
+  <!-- Task Manager -->
+  <div class="task-form">
+    <form id="taskForm">
+      <input type="text" id="taskInput" placeholder="Enter your task..." />
+      <button type="submit">Add Task</button>
+    </form>
+  </div>
+
+  <div class="task-list">
+    <h2>📝 Your Tasks</h2>
+    <ul id="taskList"></ul>
+  </div>
+
+  <footer>
+    &copy; 2025 Calculator App
+  </footer>
+
+  <script>
+    // Calculator logic
+    function appendValue(value) {
+      document.getElementById('display').value += value;
+    }
+
+    function clearDisplay() {
+      document.getElementById('display').value = '';
+    }
+
+    function calculateResult() {
+      try {
+        const expression = document.getElementById('display').value;
+        const result = eval(expression);
+        document.getElementById('display').value = result;
+      } catch {
+        document.getElementById('display').value = 'Error';
+      }
+    }
+
+    // Task Manager logic
+    document.getElementById('taskForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const taskInput = document.getElementById('taskInput');
+      const taskText = taskInput.value.trim();
+
+      if (taskText !== '') {
+        const taskItem = document.createElement('li');
+        taskItem.classList.add('task-item');
+
+        const taskContent = document.createElement('span');
+        taskContent.textContent = taskText;
+        taskItem.appendChild(taskContent);
+
+        const completeBtn = document.createElement('button');
+        completeBtn.textContent = 'Complete';
+        completeBtn.classList.add('complete-btn');
+        completeBtn.addEventListener('click', () => {
+          taskItem.classList.toggle('completed');
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.classList.add('delete-btn');
+        deleteBtn.addEventListener('click', () => {
+          taskItem.remove();
+        });
+
+        taskItem.appendChild(completeBtn);
+        taskItem.appendChild(deleteBtn);
+        document.getElementById('taskList').appendChild(taskItem);
+
+        taskInput.value = '';
+      }
+    });
+  </script>
+
+</body>
+</html>
